@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tic&ndash;Tac Ledger</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="page">
+
+  <header class="masthead">
+    <span class="masthead__mark">✕ ○</span>
+    <h1 class="masthead__title">Tic&ndash;Tac Ledger</h1>
+    <p class="masthead__sub">a small game of noughts &amp; crosses, kept in the books</p>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- SCREEN: Start -->
+    <section class="screen" id="screen-start" data-screen="start">
+      <p class="screen__eyebrow">Open a new page</p>
+      <label class="field">
+        <span class="field__label">Your name</span>
+        <input type="text" id="nickname-input" maxlength="50" placeholder="e.g. Sherali" autocomplete="off" />
+      </label>
+
+      <div class="actions">
+        <button class="btn btn--primary" id="btn-create">Start a new game</button>
+      </div>
+
+      <div class="divider"><span>or</span></div>
+
+      <label class="field">
+        <span class="field__label">Join with a code</span>
+        <input type="text" id="join-code-input" maxlength="6" placeholder="ABC123" autocomplete="off" style="text-transform:uppercase" />
+      </label>
+      <div class="actions">
+        <button class="btn btn--secondary" id="btn-join">Join game</button>
+      </div>
+
+      <p class="error" id="start-error" hidden></p>
+
+      <div class="leaderboard-toggle">
+        <button class="link-btn" id="btn-show-leaderboard">View leaderboard →</button>
+      </div>
+    </section>
+
+    <!-- SCREEN: Waiting for opponent -->
+    <section class="screen" id="screen-waiting" data-screen="waiting" hidden>
+      <p class="screen__eyebrow">Waiting on a second pen</p>
+      <p class="waiting__text">Share this code with your opponent:</p>
+      <div class="game-code" id="waiting-code">------</div>
+      <button class="btn btn--secondary" id="btn-copy-link">Copy invite link</button>
+      <p class="waiting__hint" id="copy-confirm" hidden>Link copied.</p>
+      <p class="waiting__spinner">listening for them to join…</p>
+    </section>
+
+    <!-- SCREEN: Game board -->
+    <section class="screen" id="screen-game" data-screen="game" hidden>
+      <div class="scoreline">
+        <div class="scoreline__player scoreline__player--x" id="player-x-label">
+          <span class="scoreline__mark">✕</span><span class="scoreline__name">—</span>
+        </div>
+        <div class="scoreline__vs">vs</div>
+        <div class="scoreline__player scoreline__player--o" id="player-o-label">
+          <span class="scoreline__mark">○</span><span class="scoreline__name">—</span>
+        </div>
+      </div>
+
+      <p class="turn-banner" id="turn-banner">&nbsp;</p>
+
+      <div class="board" id="board" role="grid" aria-label="Tic-tac-toe board">
+        <!-- 9 cells injected by JS -->
+      </div>
+
+      <p class="result-banner" id="result-banner" hidden></p>
+
+      <div class="actions" id="post-game-actions" hidden>
+        <button class="btn btn--primary" id="btn-play-again">Back to start</button>
+      </div>
+    </section>
+
+    <!-- SCREEN: Leaderboard -->
+    <section class="screen" id="screen-leaderboard" data-screen="leaderboard" hidden>
+      <p class="screen__eyebrow">The ledger</p>
+      <table class="leaderboard-table" id="leaderboard-table">
+        <thead>
+          <tr><th>Player</th><th>W</th><th>L</th><th>D</th></tr>
+        </thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+      <p class="leaderboard-empty" id="leaderboard-empty" hidden>No games recorded yet.</p>
+      <div class="actions">
+        <button class="btn btn--secondary" id="btn-back-from-leaderboard">← Back</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot-note">
+    <span id="conn-status" class="conn-status">●</span> live
+  </footer>
+
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

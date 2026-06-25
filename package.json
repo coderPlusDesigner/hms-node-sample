@@ -1,0 +1,23 @@
+{
+  "name": "tictactoe-duel",
+  "version": "1.0.0",
+  "description": "Small turn-based tic-tac-toe game with leaderboard, built for cPanel Node.js deployment",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js",
+    "migrate": "knex migrate:latest",
+    "migrate:rollback": "knex migrate:rollback",
+    "migrate:make": "knex migrate:make"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "knex": "^3.1.0",
+    "sqlite3": "^5.1.7",
+    "mysql2": "^3.11.0",
+    "dotenv": "^16.4.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
